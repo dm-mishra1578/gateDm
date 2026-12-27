@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE 2027 — Study Tracker</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e6eaf1;--blue:#315ee8;--green:#16845b;--amber:#a76508;--purple:#7251c7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+h1{font-size:27px;letter-spacing:-.7px;margin:0}.sub{color:var(--muted);margin-top:5px}.save{font-size:12px;color:var(--green);background:#e8f6ef;padding:7px 11px;border-radius:20px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{color:var(--muted)}.num{font-size:26px;font-weight:750;margin-top:4px}
+.progress{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:var(--blue);transition:width .2s}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.panel h2{font-size:17px;margin:0 0 4px}.hint{font-size:12px;color:var(--muted);margin-bottom:14px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.filter,button,select,input{font:inherit}.filter{border:1px solid var(--line);background:white;border-radius:20px;padding:6px 11px;font-size:12px;cursor:pointer}.filter.active{background:#eaf0ff;border-color:#cbd8ff;color:#234acb}
+.subject{border-top:1px solid var(--line);padding:12px 0 4px}.subject-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.subject-head strong{font-size:14px}.weight{font-size:11px;color:#3155bd;background:#edf2ff;border-radius:20px;padding:4px 8px}
+.topic{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:9px}.topic:hover{background:#f8f9fc}.topic input{accent-color:var(--green);width:16px;height:16px}.topic-name{flex:1}.topic.done .topic-name{text-decoration:line-through;color:#8992a1}.tag{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:3px 6px;border-radius:6px;white-space:nowrap}
+.queue-item,.rev-item{border:1px solid var(--line);border-radius:10px;padding:11px;margin-top:9px}.qi-top{display:flex;justify-content:space-between;gap:10px}.qi-title{font-weight:650;font-size:13px}.qi-meta{color:var(--muted);font-size:11px;margin-top:3px}.action{border:0;border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer;background:#edf2ff;color:#234acb;margin-top:9px}.action.green{background:#e8f6ef;color:#14734f}.action.gray{background:#f0f2f6;color:#586273}.empty{color:var(--muted);font-size:13px;padding:12px 0}.section-gap{margin-top:18px}.due{color:#a76508;background:#fff4df;padding:3px 7px;border-radius:6px;font-size:10px}.ok{color:#14734f;background:#e8f6ef;padding:3px 7px;border-radius:6px;font-size:10px}
+.addrow{display:flex;gap:7px;margin-top:12px}.addrow input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 10px}.primary{border:0;background:var(--blue);color:white;padding:9px 13px;border-radius:9px;cursor:pointer}.foot{color:var(--muted);font-size:11px;margin-top:18px}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.field{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink)}.todo-row{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.todo-row:last-child{border:0}.todo-row.done .todo-text{text-decoration:line-through;color:#8992a1}.todo-meta{font-size:11px;color:var(--muted)}.note{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}.clockline{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}.clockchip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12px}.clockchip strong{font-size:14px}.countgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.countbox{background:#f4f6fb;border-radius:10px;text-align:center;padding:12px 5px}.countbox strong{display:block;font-size:23px}.countbox span{font-size:10px;color:var(--muted)}@media(max-width:780px){.extra{grid-template-columns:1fr}.countgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}.wrap{padding-top:20px}}
+</style></head><body><main class="wrap">
+<header class="top"><div><h1>GATE 2027 Study Tracker</h1><div class="sub">Study → complete → practise PYQs → revise. Keep the next action clear.</div></div><div class="save">● Saved automatically on this device</div></header>
+<div class="clockline"><div class="clockchip">📅 <strong id="todayDate">—</strong></div><div class="clockchip">🗓️ <strong id="todayDay">—</strong></div><div class="clockchip">🕒 <strong id="liveTime">—</strong></div></div>
+<section class="stats">
+ <div class="stat"><small>Topics completed</small><div class="num" id="doneCount">0</div><div class="progress"><div class="bar" id="progressBar"></div></div></div>
+ <div class="stat"><small>Topics remaining</small><div class="num" id="remainingCount">0</div></div>
+ <div class="stat"><small>Practice queue</small><div class="num" id="queueCount">0</div></div>
+ <div class="stat"><small>Revisions due</small><div class="num" id="dueCount">0</div></div>
+</section>
+<div class="grid">
+<section class="panel"><h2>1. Priority topics</h2><div class="hint">A practical priority shortlist, not a guaranteed year-wise weightage ranking. Tick a topic when you have revised the concept and can attempt questions.</div>
+<div class="filters" id="filters"><button class="filter active" data-filter="all">All subjects</button><button class="filter" data-filter="high">High focus</button><button class="filter" data-filter="math">Maths</button><button class="filter" data-filter="core">Core CS</button></div>
+<div id="topicList"></div>
+<div class="addrow"><input id="customTopic" placeholder="Add your own topic…"><button class="primary" id="addTopic">Add</button></div>
+</section>
+<section>
+<div class="panel"><h2>2. Practice queue</h2><div class="hint">Completing a topic adds it here. Solve topic-wise GATE PYQs and record the attempt.</div><div id="practiceList"></div></div>
+<div class="panel section-gap"><h2>3. Revision reminders</h2><div class="hint">After marking PYQs practised, reminders are scheduled in order: 1, 3, 7 and 14 days.</div><div id="revisionList"></div></div>
+</section></div>
+<div class="extra">
+ <section class="panel"><h2>4. Daily To-Do</h2><div class="hint">Add today's study actions with an optional date and time. Tasks are saved automatically.</div>
+  <input class="field" id="todoInput" placeholder="What do you need to do?" maxlength="120">
+  <div class="addrow"><input class="field" id="todoDate" type="date" aria-label="Task date"><input class="field" id="todoTime" type="time" aria-label="Task time"><button class="primary" id="addTodo">Add task</button></div>
+  <div id="todoList" style="margin-top:10px"></div>
+ </section>
+ <section class="panel"><h2>5. Quick Notes</h2><div class="hint">Store formulas, doubts, mistakes, or reminders. Notes save as you type.</div>
+  <textarea class="note" id="notes" placeholder="Write your notes here…"></textarea><div class="todo-meta" id="noteStatus" style="margin-top:6px">Saved automatically</div>
+ </section>
+</div>
+<section class="panel section-gap"><h2>6. GATE 2027 Countdown</h2><div class="hint">Set the official exam date and time when announced. Countdown updates every second.</div>
+ <div class="addrow"><input class="field" id="examDate" type="datetime-local" aria-label="GATE exam date and time"><button class="primary" id="saveExamDate">Set countdown</button></div>
+ <div class="countgrid"><div class="countbox"><strong id="cdDays">—</strong><span>DAYS</span></div><div class="countbox"><strong id="cdHours">—</strong><span>HOURS</span></div><div class="countbox"><strong id="cdMinutes">—</strong><span>MINUTES</span></div><div class="countbox"><strong id="cdSeconds">—</strong><span>SECONDS</span></div></div>
+ <div class="todo-meta" id="countdownLabel">Exam date not set.</div>
+</section>
+<div class="foot">Progress, daily tasks and notes are stored in this browser using LocalStorage. They remain after refresh/closing the browser on this device, but do not sync to another device. Back up important notes separately. Topic priorities are indicative, not guaranteed weightage; use the official GATE 2027 syllabus and PYQs as the final reference.</div>
+<div class="foot">Your progress is stored in this browser using LocalStorage. It stays after refresh/closing this browser on this device, but does not sync to another device. Export or back up your browser data if needed. Topic priorities are indicative; use the official GATE 2027 syllabus and PYQs as the final reference.</div>
+</main>
+<script>
+const seed=[
+["Engineering Mathematics","Linear Algebra: rank, systems, eigenvalues","high","math"],["Engineering Mathematics","Probability: conditional probability, Bayes, distributions","high","math"],["Engineering Mathematics","Calculus: limits, continuity, maxima/minima, integration","high","math"],["Discrete Mathematics","Logic, predicates, equivalences","high","math"],["Discrete Mathematics","Combinatorics: counting, recurrence, inclusion-exclusion","high","math"],["Discrete Mathematics","Relations, functions, posets, graph theory","high","math"],
+["Data Structures","Trees, BST, heaps, hashing","high","core"],["Algorithms","Asymptotic analysis, recurrences, sorting","high","core"],["Algorithms","Greedy, dynamic programming, graph algorithms","high","core"],["Operating Systems","Processes, CPU scheduling, synchronization, deadlocks","high","core"],["Operating Systems","Paging, virtual memory, page replacement","high","core"],["DBMS","ER model, relational algebra, SQL, normalization","high","core"],["DBMS","Transactions, serializability, indexing, B/B+ trees","high","core"],["Computer Networks","Layering, IP addressing, subnetting, routing","high","core"],["Computer Networks","TCP/UDP, flow/congestion control, sliding window","high","core"],["Theory of Computation","DFA/NFA, regular expressions, closure properties","high","core"],["Theory of Computation","CFG, PDA, CFL properties, Turing machines","high","core"],["COA","Cache mapping, memory hierarchy, addressing","high","core"],["COA","Pipelining, CPI, performance, interrupts","high","core"],["Digital Logic","Boolean algebra, K-maps, combinational/sequential circuits","core","core"],["Programming & Data Structures","C pointers, arrays, recursion, trees and graphs","core","core"],["General Aptitude","Quantitative aptitude, verbal aptitude, analytical reasoning","high","math"]
+];
+const key="gate27_simple_tracker_v1";
+let state;
+try{state=JSON.parse(localStorage.getItem(key))||null}catch(e){state=null}
+if(!state) state={topics:seed.map((x,i)=>({id:i+1,subject:x[0],name:x[1],priority:x[2],group:x[3],done:false})),queue:[],revisions:[],nextId:seed.length+1};
+state.todos=state.todos||[];state.notes=state.notes||"";state.examDate=state.examDate||"";
+let filter="all";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{localStorage.setItem(key,JSON.stringify(state));render()};
+function datePlus(days){let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+days);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function fmt(s){return new Date(s+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})}
+function render(){
+ const done=state.topics.filter(t=>t.done).length;
+ document.getElementById("doneCount").textContent=done;document.getElementById("remainingCount").textContent=state.topics.length-done;
+ document.getElementById("queueCount").textContent=state.queue.filter(q=>!q.practised).length;
+ const due=state.revisions.filter(r=>!r.finished&&r.due<=datePlus(0)).length;document.getElementById("dueCount").textContent=due;
+ document.getElementById("progressBar").style.width=(state.topics.length?done/state.topics.length*100:0)+"%";
+ const filtered=state.topics.filter(t=>filter==="all"||(filter==="high"&&t.priority==="high")||(filter==="math"&&t.group==="math")||(filter==="core"&&t.group==="core"));
+ const groups=[...new Set(filtered.map(t=>t.subject))];
+ document.getElementById("topicList").innerHTML=groups.map(s=>{let items=filtered.filter(t=>t.subject===s);return `<div class="subject"><div class="subject-head"><strong>${esc(s)}</strong><span class="weight">${items.filter(t=>t.priority==="high").length?"High focus":"Core"} </span></div>${items.map(t=>`<label class="topic ${t.done?"done":""}"><input type="checkbox" data-topic="${t.id}" ${t.done?"checked":""}><span class="topic-name">${esc(t.name)}</span><span class="tag">${t.priority==="high"?"Priority":"Core"}</span></label>`).join("")}</div>`}).join("")||'<div class="empty">No topics in this filter.</div>';
+ document.getElementById("practiceList").innerHTML=state.queue.filter(q=>!q.practised).map(q=>`<div class="queue-item"><div class="qi-top"><div><div class="qi-title">${esc(q.name)}</div><div class="qi-meta">${esc(q.subject)} · Added ${fmt(q.added)}</div></div><span class="tag">PYQ</span></div><button class="action green" data-practice="${q.id}">Mark PYQs practised</button></div>`).join("")||'<div class="empty">Your practice queue is empty. Complete a topic to add it here.</div>';
+ document.getElementById("todoList").innerHTML=state.todos.length?state.todos.map(t=>`<div class="todo-row ${t.done?"done":""}"><input type="checkbox" data-todo-check="${t.id}" ${t.done?"checked":""}><div><div class="todo-text">${esc(t.text)}</div><div class="todo-meta">${t.date?fmt(t.date):"No date"}${t.time?" · "+t.time:""}${t.date&&t.date<datePlus(0)&&!t.done?" · Overdue":""}</div></div><button class="action gray" data-todo-delete="${t.id}">Delete</button></div>`).join(""):'<div class="empty">No tasks yet. Add your next action above.</div>';
+ document.getElementById("revisionList").innerHTML=state.revisions.filter(r=>!r.finished).sort((a,b)=>a.due.localeCompare(b.due)).map(r=>`<div class="rev-item"><div class="qi-top"><div><div class="qi-title">${esc(r.name)}</div><div class="qi-meta">${esc(r.subject)} · Revision ${r.stage} of 4</div></div><span class="${r.due<=datePlus(0)?"due":"ok"}">${r.due<=datePlus(0)?"Due":"Upcoming"} · ${fmt(r.due)}</span></div><button class="action" data-revision="${r.id}">Mark revised</button></div>`).join("")||'<div class="empty">No revision reminders yet. They appear after you finish PYQ practice.</div>';
+}
+document.getElementById("todoList").addEventListener("change",e=>{let id=e.target.dataset.todoCheck;if(!id)return;let t=state.todos.find(x=>x.id==id);if(t){t.done=e.target.checked;save()}});
+document.getElementById("todoList").addEventListener("click",e=>{let id=e.target.dataset.todoDelete;if(!id)return;state.todos=state.todos.filter(t=>t.id!=id);save()});
+document.getElementById("addTodo").addEventListener("click",()=>{let text=document.getElementById("todoInput").value.trim();if(!text)return;state.todos.unshift({id:state.nextId++,text,date:document.getElementById("todoDate").value,time:document.getElementById("todoTime").value,done:false});document.getElementById("todoInput").value="";save()});
+document.getElementById("todoInput").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("addTodo").click()});
+document.getElementById("notes").value=state.notes;document.getElementById("notes").addEventListener("input",e=>{state.notes=e.target.value;localStorage.setItem(key,JSON.stringify(state));document.getElementById("noteStatus").textContent="Saved just now"});
+document.getElementById("examDate").value=state.examDate;document.getElementById("saveExamDate").addEventListener("click",()=>{state.examDate=document.getElementById("examDate").value;localStorage.setItem(key,JSON.stringify(state));updateCountdown()});
+function updateClock(){let d=new Date();document.getElementById("todayDate").textContent=d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});document.getElementById("todayDay").textContent=d.toLocaleDateString(undefined,{weekday:"long"});document.getElementById("liveTime").textContent=d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function updateCountdown(){let ids=["cdDays","cdHours","cdMinutes","cdSeconds"];if(!state.examDate){ids.forEach(id=>document.getElementById(id).textContent="—");document.getElementById("countdownLabel").textContent="Exam date not set yet. Set it above when the official date is available.";return}let ms=new Date(state.examDate).getTime()-Date.now();if(!Number.isFinite(ms)){document.getElementById("countdownLabel").textContent="Please enter a valid date and time.";return}if(ms<=0){ids.forEach(id=>document.getElementById(id).textContent="0");document.getElementById("countdownLabel").textContent="The selected date/time has arrived.";return}let sec=Math.floor(ms/1000),vals=[Math.floor(sec/86400),Math.floor(sec%86400/3600),Math.floor(sec%3600/60),sec%60];ids.forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,"0"));document.getElementById("countdownLabel").textContent="Time remaining until your selected GATE 2027 date."}
+updateClock();updateCountdown();setInterval(()=>{updateClock();updateCountdown()},1000);
+document.getElementById("topicList").addEventListener("change",e=>{if(!e.target.dataset.topic)return;let t=state.topics.find(x=>x.id==e.target.dataset.topic);if(!t)return;t.done=e.target.checked;if(t.done&&!state.queue.some(q=>q.topicId===t.id)&&!state.revisions.some(r=>r.topicId===t.id))state.queue.push({id:state.nextId++,topicId:t.id,name:t.name,subject:t.subject,added:datePlus(0),practised:false});if(!t.done){state.queue=state.queue.filter(q=>q.topicId!==t.id);state.revisions=state.revisions.filter(r=>r.topicId!==t.id)}save()});
+document.getElementById("practiceList").addEventListener("click",e=>{let id=e.target.dataset.practice;if(!id)return;let q=state.queue.find(x=>x.id==id);if(!q)return;q.practised=true;[1,3,7,14].forEach((d,i)=>state.revisions.push({id:state.nextId++,topicId:q.topicId,name:q.name,subject:q.subject,stage:i+1,due:datePlus(d),finished:false}));save()});
+document.getElementById("revisionList").addEventListener("click",e=>{let id=e.target.dataset.revision;if(!id)return;let r=state.revisions.find(x=>x.id==id);if(r){r.finished=true;save()}});
+document.getElementById("filters").addEventListener("click",e=>{let f=e.target.dataset.filter;if(!f)return;filter=f;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));render()});
+document.getElementById("addTopic").addEventListener("click",()=>{let v=document.getElementById("customTopic").value.trim();if(!v)return;state.topics.push({id:state.nextId++,subject:"My topics",name:v,priority:"core",group:"core",done:false});document.getElementById("customTopic").value="";save()});
+document.getElementById("customTopic").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("addTopic").click()});
+render();
+</script></body></html>
